@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Akademik | Darmadi, M.US | UIN STS Jambi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dim: #8B6914;
+    --deep-blue: #050D1F;
+    --dark-blue: #081428;
+    --mid-blue: #0D2147;
+    --accent-blue: #1A3A6E;
+    --sky: #3A6FD8;
+    --sky-dim: #2455B0;
+    --cream: #E8F0FF;
+    --cream-dim: #A8BDE0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--deep-blue);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bg-canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 25%, rgba(26,58,110,0.55) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 85% 75%, rgba(8,20,40,0.7) 0%, transparent 55%),
+      radial-gradient(ellipse 80% 70% at 50% 50%, rgba(13,33,71,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, #050D1F 0%, #020810 100%);
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(58,111,216,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(58,111,216,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 22s linear infinite;
+  }
+
+  @keyframes gridDrift {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  .aurora { position: absolute; inset: 0; overflow: hidden; }
+
+  .aurora-band {
+    position: absolute;
+    width: 200%;
+    height: 200px;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: auroraDrift ease-in-out infinite;
+  }
+
+  .aurora-band:nth-child(1) {
+    background: linear-gradient(90deg, #1A3A6E, #3A6FD8, #1A3A6E);
+    top: 10%; left: -50%;
+    opacity: 0.12;
+    animation-duration: 14s;
+  }
+
+  .aurora-band:nth-child(2) {
+    background: linear-gradient(90deg, #0D2147, #2455B0, rgba(201,168,76,0.2));
+    top: 40%; left: -50%;
+    opacity: 0.09;
+    animation-duration: 18s;
+    animation-delay: -6s;
+  }
+
+  .aurora-band:nth-child(3) {
+    background: linear-gradient(90deg, #3A6FD8, #1A3A6E, #3A6FD8);
+    top: 65%; left: -50%;
+    opacity: 0.08;
+    animation-duration: 22s;
+    animation-delay: -11s;
+  }
+
+  @keyframes auroraDrift {
+    0%, 100% { transform: translateX(0) scaleY(1); }
+    33% { transform: translateX(15%) scaleY(1.2); }
+    66% { transform: translateX(-10%) scaleY(0.8); }
+  }
+
+  .bg-particles { position: absolute; inset: 0; }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: rise linear infinite;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) translateX(var(--drift)); opacity: 0; }
+  }
+
+  .floater {
+    position: absolute;
+    border: 1px solid rgba(58,111,216,0.18);
+    border-radius: 50%;
+    animation: floatCircle ease-in-out infinite;
+  }
+
+  @keyframes floatCircle {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+    50% { transform: translateY(-28px) rotate(180deg); opacity: 0.5; }
+  }
+
+  .hero {
+    position: relative;
+    z-index: 10;
+    padding: 56px 24px 40px;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 28px;
+  }
+
+  .ornament-divider .line {
+    flex: 1;
+    max-width: 220px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .ornament-divider .diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 4.5vw, 44px);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    animation: titleGlow 4s ease-in-out infinite;
+  }
+
+  @keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 30px rgba(201,168,76,0.35); }
+    50% { text-shadow: 0 0 60px rgba(201,168,76,0.65), 0 0 100px rgba(58,111,216,0.25); }
+  }
+
+  .hero-faculty {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    color: var(--cream-dim);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+
+  .hero-prodi {
+    font-size: 12px;
+    color: var(--sky);
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+
+  .hero-dosen {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    margin-top: 16px;
+  }
+
+  .kata-pengantar {
+    position: relative;
+    z-index: 10;
+    max-width: 820px;
+    margin: 0 auto 52px;
+    padding: 0 24px;
+  }
+
+  .kp-card {
+    background: linear-gradient(135deg, rgba(13,33,71,0.75) 0%, rgba(8,20,40,0.88) 100%);
+    border: 1px solid rgba(58,111,216,0.3);
+    border-radius: 16px;
+    padding: 40px 44px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+
+  .kp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--sky), var(--gold), var(--sky), transparent);
+  }
+
+  .kp-card::after {
+    content: '"';
+    position: absolute;
+    top: 12px; right: 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 130px;
+    color: rgba(58,111,216,0.07);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .kp-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .kp-label::before {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4));
+  }
+
+  .kp-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.4), transparent);
+  }
+
+  .kp-bismillah {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 22px;
+    font-style: italic;
+  }
+
+  .kp-body {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--cream);
+    text-align: justify;
+  }
+
+  .kp-body p + p { margin-top: 14px; }
+
+  .kp-body .highlight { color: var(--gold-light); font-weight: 600; }
+
+  .kp-signature {
+    margin-top: 28px;
+    text-align: right;
+    border-top: 1px solid rgba(58,111,216,0.25);
+    padding-top: 20px;
+  }
+
+  .sig-role {
+    font-size: 13px;
+    color: var(--cream-dim);
+    font-style: italic;
+    font-family: 'Lora', serif;
+  }
+
+  .sig-name {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .sig-gelar {
+    font-size: 12px;
+    color: var(--sky);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .links-section {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+  }
+
+  .section-heading {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .section-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+    color: var(--cream-dim);
+    font-style: italic;
+    font-family: 'Lora', serif;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .link-card {
+    background: linear-gradient(145deg, rgba(13,33,71,0.7) 0%, rgba(5,13,31,0.9) 100%);
+    border: 1px solid rgba(58,111,216,0.22);
+    border-radius: 14px;
+    padding: 30px 22px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(6px);
+  }
+
+  .link-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(58,111,216,0.5), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .link-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(58,111,216,0.55);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.5), 0 0 35px rgba(58,111,216,0.18);
+  }
+
+  .link-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(58,111,216,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(58,111,216,0.12);
+    transition: all 0.3s ease;
+  }
+
+  .link-card:hover .card-icon {
+    background: rgba(58,111,216,0.22);
+    box-shadow: 0 0 22px rgba(58,111,216,0.35);
+    border-color: var(--sky);
+  }
+
+  .card-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: var(--sky);
+    transition: fill 0.3s;
+  }
+
+  .link-card:hover .card-icon svg { fill: var(--gold-light); }
+
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.8px;
+    line-height: 1.4;
+  }
+
+  .card-desc {
+    font-size: 11.5px;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    font-family: 'Lora', serif;
+    font-style: italic;
+  }
+
+  .card-badge {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--sky);
+    background: rgba(58,111,216,0.12);
+    border: 1px solid rgba(58,111,216,0.35);
+    border-radius: 20px;
+    padding: 4px 14px;
+    text-transform: uppercase;
+    font-family: 'Outfit', sans-serif;
+    transition: all 0.3s;
+  }
+
+  .link-card:hover .card-badge {
+    background: rgba(201,168,76,0.12);
+    border-color: rgba(201,168,76,0.4);
+    color: var(--gold);
+  }
+
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 28px 24px 44px;
+    border-top: 1px solid rgba(58,111,216,0.15);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .footer-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .footer-ornament .fline {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(58,111,216,0.4));
+  }
+
+  .footer-ornament .fline.rev {
+    background: linear-gradient(90deg, rgba(58,111,216,0.4), transparent);
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: var(--cream-dim);
+    line-height: 1.9;
+    font-family: 'Lora', serif;
+    font-style: italic;
+  }
+
+  .footer-quote {
+    font-size: 11px;
+    color: rgba(58,111,216,0.5);
+    margin-top: 8px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    .kp-card { padding: 28px 22px; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 40px 20px 32px; }
+  }
+
+  @media (max-width: 400px) {
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-grid"></div>
+  <div class="aurora">
+    <div class="aurora-band"></div>
+    <div class="aurora-band"></div>
+    <div class="aurora-band"></div>
+  </div>
+  <div class="bg-particles" id="particles"></div>
+</div>
+
+<header class="hero">
+  <p class="hero-subtitle">Universitas Islam Negeri Sulthan Thaha Saifuddin Jambi</p>
+  <h1 class="hero-title">Fakultas Ushuluddin</h1>
+  <p class="hero-faculty">Program Studi Pemikiran Politik Islam</p>
+  <p class="hero-prodi">Pusat Layanan Akademik Mahasiswa</p>
+
+  <div class="ornament-divider" style="margin-top:20px;">
+    <div class="line"></div>
+    <div class="diamond"></div>
+    <div class="diamond" style="width:5px;height:5px;opacity:0.5;"></div>
+    <div class="diamond"></div>
+    <div class="line"></div>
+  </div>
+
+  <p class="hero-dosen">Darmadi, M.US</p>
+  <p style="font-size:12px;color:var(--cream-dim);margin-top:5px;letter-spacing:1px;">Dosen Pembimbing Skripsi</p>
+
+</header>
+
+<section class="kata-pengantar reveal">
+  <div class="kp-card">
+    <div class="kp-label">Kata Pengantar Dosen</div>
+    <p class="kp-bismillah">﷽ &nbsp; Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <div class="kp-body">
+      <p>Segala puji bagi Allah SWT, Tuhan semesta alam, yang telah menganugerahkan akal dan ilmu kepada manusia sebagai bekal mengarungi kehidupan. Shalawat dan salam semoga senantiasa tercurah kepada Nabi Muhammad SAW, teladan terbaik dalam menuntut dan mengamalkan ilmu.</p>
+      <p>Kepada seluruh mahasiswa yang sedang mempersiapkan diri menuju <span class="highlight">ujian akademik</span>, baik Ujian Komprehensif, Seminar Proposal, maupun Ujian Munaqasah — saya ingin menyampaikan pesan yang tulus:</p>
+      <p><span class="highlight">Ilmu adalah cahaya.</span> Setiap halaman yang telah kalian baca, setiap malam yang kalian habiskan untuk belajar, dan setiap diskusi yang kalian jalani bersama dosen pembimbing — semua itu bukan sekadar persiapan ujian, melainkan sebuah perjalanan pembentukan karakter seorang intelektual Muslim yang bertanggung jawab.</p>
+      <p>Ujian bukan arena untuk membuktikan hafalan, melainkan ruang untuk menampilkan <span class="highlight">pemahaman, ketajaman analisis, dan kejujuran intelektual</span>. Hadapi dengan tenang, percaya pada bekal yang telah kalian persiapkan, dan serahkan hasilnya kepada Allah SWT.</p>
+      <p>Gunakan portal ini untuk mendaftarkan diri pada setiap tahapan akademik yang dibutuhkan. Jika ada pertanyaan atau kebutuhan bimbingan, pintu komunikasi saya selalu terbuka. Semoga Allah memberkahi perjuangan kalian dan menjadikan ilmu yang diperoleh sebagai manfaat bagi umat dan bangsa.</p>
+    </div>
+    <div class="kp-signature">
+      <p class="sig-role">Dosen Pembimbing,</p>
+      <p class="sig-name">Darmadi, M.US</p>
+      <p class="sig-gelar">Pemikiran Politik Islam</p>
+      <p class="sig-gelar">UIN Sulthan Thaha Saifuddin Jambi</p>
+    </div>
+  </div>
+</section>
+
+<section class="links-section reveal" style="transition-delay:0.15s;">
+  <div class="section-heading">
+    <h2>Layanan Akademik</h2>
+    <p>Pilih formulir sesuai dengan kebutuhan akademik Anda</p>
+  </div>
+  <div class="cards-grid">
+
+    <a class="link-card" href="https://docs.google.com/forms/d/e/1FAIpQLSfFL5Rhxo9RyQBJOjPRlN29mlfwEzxhA757hDFp4n7ga4KiDg/viewform?usp=publish-editor" target="_blank" rel="noopener">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </div>
+      <div class="card-title">Penunjukan Dosen Pembimbing</div>
+      <div class="card-desc">Formulir pengajuan penunjukan dosen pembimbing skripsi</div>
+      <div class="card-badge">Daftar Sekarang</div>
+    </a>
+
+    <a class="link-card" href="https://forms.gle/7HVp9tEvp3jck2Dh8" target="_blank" rel="noopener">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      </div>
+      <div class="card-title">Ujian Munaqasah</div>
+      <div class="card-desc">Pendaftaran ujian sidang skripsi akhir (Munaqasah)</div>
+      <div class="card-badge">Daftar Sekarang</div>
+    </a>
+
+    <a class="link-card" href="https://forms.gle/7HVp9tEvp3jck2Dh8" target="_blank" rel="noopener">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      </div>
+      <div class="card-title">Ujian Seminar Proposal</div>
+      <div class="card-desc">Pendaftaran seminar proposal penelitian skripsi</div>
+      <div class="card-badge">Daftar Sekarang</div>
+    </a>
+
+    <a class="link-card" href="https://forms.gle/Tn3pxkgYC7B4guqw5" target="_blank" rel="noopener">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5zm-1 3v5.59l3.78 3.78 1.06-1.06-3.34-3.34V8H11z"/></svg>
+      </div>
+      <div class="card-title">Ujian Komprehensif</div>
+      <div class="card-desc">Pendaftaran ujian komprehensif keilmuan Islam</div>
+      <div class="card-badge">Daftar Sekarang</div>
+    </a>
+
+  </div>
+</section>
+
+<footer class="reveal" style="transition-delay:0.3s;">
+  <div class="footer-ornament">
+    <div class="fline"></div>
+    <svg width="18" height="18" viewBox="0 0 20 20">
+      <polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16.2,18.5 10,15 3.8,18.5 5.5,12 0.5,7.6 7.1,7"
+        fill="none" stroke="#3A6FD8" stroke-width="1" opacity="0.6"/>
+    </svg>
+    <div class="fline rev"></div>
+  </div>
+  <p class="footer-text">
+    Portal Akademik | Darmadi, M.US<br>
+    Fakultas Ushuluddin — Program Studi Pemikiran Politik Islam<br>
+    Universitas Islam Negeri Sulthan Thaha Saifuddin Jambi
+  </p>
+  <p class="footer-quote">"Tuntutlah ilmu dari buaian hingga liang lahat"</p>
+</footer>
+
+<script>
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 45; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 2.5 + 0.8;
+    const isGold = Math.random() < 0.25;
+    p.style.cssText = `left:${Math.random()*100}%;bottom:${Math.random()*-20}%;width:${size}px;height:${size}px;background:${isGold?'#C9A84C':'#3A6FD8'};animation-duration:${Math.random()*14+8}s;animation-delay:${Math.random()*12}s;--drift:${(Math.random()-0.5)*90}px;`;
+    container.appendChild(p);
+  }
+
+  const bgCanvas = document.querySelector('.bg-canvas');
+  for (let i = 0; i < 7; i++) {
+    const f = document.createElement('div');
+    f.className = 'floater';
+    const size = Math.random()*90+25;
+    f.style.cssText = `left:${Math.random()*90}%;top:${Math.random()*90}%;width:${size}px;height:${size}px;animation-duration:${Math.random()*9+5}s;animation-delay:${Math.random()*6}s;`;
+    bgCanvas.appendChild(f);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+  document.querySelectorAll('.link-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX-rect.left)/rect.width*100).toFixed(1);
+      const y = ((e.clientY-rect.top)/rect.height*100).toFixed(1);
+      card.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(58,111,216,0.18) 0%, rgba(13,33,71,0.7) 55%, rgba(5,13,31,0.9) 100%)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.background = ''; });
+  });
+</script>
+</body>
+</html>
